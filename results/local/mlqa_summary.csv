@@ -1,0 +1,7 @@
+condition,samples,judged,unresolved,judge_correct,judge_accuracy
+llama_native,500,499,1,440,0.8818
+llama_non_native,500,499,1,433,0.8677
+swallow_native,500,499,1,428,0.8577
+swallow_non_native,500,499,1,432,0.8657
+typhoon_native,500,498,2,425,0.8534
+typhoon_non_native,500,498,2,423,0.8494

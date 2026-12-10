@@ -1,0 +1,5 @@
+condition,samples,judged,unresolved,judge_correct,judge_accuracy
+en_model_native_en,500,498,2,447,0.8976
+en_model_non_native_zh,500,497,3,437,0.8793
+zh_model_native_zh,500,496,4,406,0.8185
+zh_model_non_native_ar,500,500,0,407,0.814

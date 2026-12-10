@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "The Language Energy Tax"
+type: software
+authors:
+  - family-names: Ruf
+    given-names: Boris
+  - family-names: Detyniecki
+    given-names: Marcin
+repository-code: "https://github.com/borisruf/language-energy-tax"
+license: MIT
+date-released: 2026-12-10
+preferred-citation:
+  type: conference-paper
+  title: "The Language Energy Tax: Tokenization, Prompt Language, and Inference Cost in Multilingual LLMs"
+  authors:
+    - family-names: Ruf
+      given-names: Boris
+    - family-names: Detyniecki
+      given-names: Marcin
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence"
+  year: 2027
