@@ -1,0 +1,73 @@
+{
+  "datasets": {
+    "en": "data/Belebele/eng_Latn.jsonl",
+    "zh": "data/Belebele/zho_Hans.jsonl",
+    "ar": "data/Belebele/arb_Arab.jsonl",
+    "ja": "data/Belebele/jpn_Jpan.jsonl",
+    "ko": "data/Belebele/kor_Hang.jsonl",
+    "th": "data/Belebele/tha_Thai.jsonl",
+    "ru": "data/Belebele/rus_Cyrl.jsonl"
+  },
+  "models": [
+    {
+      "key": "llama",
+      "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "native_prompt_lang": "en",
+      "compare_langs": [
+        "zh"
+      ]
+    },
+    {
+      "key": "qwen",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "native_prompt_lang": "zh",
+      "compare_langs": [
+        "ar"
+      ]
+    },
+    {
+      "key": "allam",
+      "model_id": "humain-ai/ALLaM-7B-Instruct-preview",
+      "native_prompt_lang": "ar",
+      "compare_langs": [
+        "zh"
+      ]
+    },
+    {
+      "key": "swallow",
+      "model_id": "tokyotech-llm/Llama-3.1-Swallow-8B-Instruct-v0.1",
+      "native_prompt_lang": "ja",
+      "compare_langs": [
+        "ar"
+      ],
+      "anchor_lang": "ja"
+    },
+    {
+      "key": "exaone",
+      "model_id": "LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct",
+      "native_prompt_lang": "ko",
+      "compare_langs": [
+        "ar"
+      ],
+      "anchor_lang": "ko"
+    },
+    {
+      "key": "typhoon",
+      "model_id": "typhoon-ai/llama-3-typhoon-v1.5-8b-instruct",
+      "native_prompt_lang": "th",
+      "compare_langs": [
+        "ar"
+      ],
+      "anchor_lang": "th"
+    },
+    {
+      "key": "yandex",
+      "model_id": "yandex/YandexGPT-5-Lite-8B-instruct",
+      "native_prompt_lang": "ru",
+      "compare_langs": [
+        "zh"
+      ],
+      "anchor_lang": "ru"
+    }
+  ]
+}

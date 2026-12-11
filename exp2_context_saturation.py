@@ -7,18 +7,18 @@ Input JSONL format:
 The doc_id field is optional. If omitted, IDs are assigned from line numbers.
 
 Usage examples:
-python experiments/context_saturation.py \
+python exp2_context_saturation.py \
     --input data/context_docs.jsonl \
   --output results/context_o200k.csv \
   --tiktoken o200k_base \
   --context-window 128000
 
-python experiments/context_saturation.py \
+python exp2_context_saturation.py \
     --input data/eng_Latn.jsonl data/cmn_Hans.jsonl data/wuu_Hans.jsonl \
   --output results/context_qwen.csv \
   --hf-tokenizer Qwen/Qwen2.5-7B-Instruct
 
-python experiments/context_saturation.py \
+python exp2_context_saturation.py \
     --input data \
     --output results/context_all_o200k.csv \
     --tiktoken o200k_base

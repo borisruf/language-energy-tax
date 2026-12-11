@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Remote local-energy benchmark for Belebele (multiple-choice comprehension).
+"""Local GPU benchmark for the generative Belebele adaptation (Experiment 4).
 
-Runs native/non-native prompting with direct GPU telemetry and reports:
-- accuracy
+Each model answers the same native-language passage and question twice: once
+with the instruction wrapper (system prompt, field labels, answer instruction)
+in its native language and once with the wrapper in a comparison language.
+Runs with direct GPU telemetry and reports:
+- token-overlap F1
 - token metrics
 - wall time
 - GPU Joules
@@ -35,13 +38,10 @@ except ImportError:
     load_dataset = None
 
 try:
-    from experiments.remote.monitor import EnergyMonitor
+    from energy_monitor import EnergyMonitor
 except ImportError:
-    try:
-        from monitor import EnergyMonitor
-    except ImportError:
-        sys.path.insert(0, str(Path(__file__).resolve().parent))
-        from monitor import EnergyMonitor
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from energy_monitor import EnergyMonitor
 
 
 @dataclass
@@ -655,7 +655,7 @@ def parse_args() -> argparse.Namespace:
         help="JSON config with Belebele dataset paths and model matrix",
     )
     parser.add_argument("--output-dir", type=Path, required=True)
-    parser.add_argument("--limit", type=int, default=200)
+    parser.add_argument("--limit", type=int, default=500)
     parser.add_argument("--max-new-tokens", type=int, default=48)
     parser.add_argument("--temperature", type=float, default=0.0)
     parser.add_argument("--sample-rate-ms", type=int, default=10)
@@ -664,7 +664,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--llama-model", default="meta-llama/Llama-3.1-8B-Instruct")
     parser.add_argument("--qwen-model", default="Qwen/Qwen2.5-7B-Instruct")
     parser.add_argument("--arabic-model", default="humain-ai/ALLaM-7B-Instruct-preview")
-    parser.add_argument("--japanese-model", default="tokyotech-llm/Llama-3.1-Swallow-8B-Instruct-v0.3")
+    parser.add_argument("--japanese-model", default="tokyotech-llm/Llama-3.1-Swallow-8B-Instruct-v0.1")
     parser.add_argument("--hindi-model", default="ai4bharat/Airavata")
     parser.add_argument("--korean-model", default="LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct")
     parser.add_argument("--thai-model", default="typhoon-ai/llama-3-typhoon-v1.5-8b-instruct")
@@ -672,7 +672,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--turkish-model", default="TURKCELL/Turkcell-LLM-7b-v1")
     parser.add_argument(
         "--models",
-        default="llama,qwen,allam,airavata",
+        default="llama,qwen,allam,exaone,swallow,typhoon,yandex",
         help="Comma-separated model keys to run: llama,qwen,allam,airavata,swallow,exaone,typhoon,yandex,turkcell",
     )
     parser.add_argument("--trust-remote-code", action="store_true")

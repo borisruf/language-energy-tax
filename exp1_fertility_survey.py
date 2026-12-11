@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
-"""Compute tokenizer fertility statistics across languages.
+"""Compute per-language tokenizer statistics on parallel sentences.
+
+The paper's overhead ratio (Omega, Table 1) is `overhead_vs_english`: mean tokens
+per parallel sentence divided by the same tokenizer's English mean. It needs no
+word segmentation. `fertility_tokens_per_word` is kept for reference only: it
+splits on whitespace, so it is not comparable across whitespace-delimited, CJK,
+and Thai scripts, and the paper does not use it.
 
 Usage examples:
-python experiments/fertility_survey.py \
-    --input data/flores_sample.jsonl \
+python exp1_fertility_survey.py \
+    --input data/flores_plus \
     --output results/fertility_o200k.csv \
     --tiktoken o200k_base
 
-python experiments/fertility_survey.py \
-    --input data/eng_Latn.jsonl data/cmn_Hans.jsonl data/wuu_Hans.jsonl \
+python exp1_fertility_survey.py \
+    --input data/flores_plus/eng_Latn.jsonl data/flores_plus/cmn_Hans.jsonl \
     --output results/fertility_qwen.csv \
     --hf-tokenizer Qwen/Qwen2.5-7B-Instruct
-
-python experiments/fertility_survey.py \
-    --input data \
-    --output results/fertility_all_o200k.csv \
-    --tiktoken o200k_base
 
 Input JSONL format (one line per sample):
 {"lang":"eng_Latn","text":"Hello world."}
@@ -52,7 +53,7 @@ WORD_RE = re.compile(r"\S+")
 
 
 def count_words(text: str) -> int:
-    # Language-agnostic fallback approximation for word count.
+    # Whitespace split: a reference statistic only, not comparable across scripts.
     return len(WORD_RE.findall(text.strip()))
 
 
@@ -182,6 +183,7 @@ def aggregate(rows: List[Dict[str, str]], counter) -> List[Dict[str, float]]:
                 "tokens": total_tokens,
                 "words": total_words,
                 "chars": total_chars,
+                "avg_tokens_per_sentence": (total_tokens / sample_counts[lang]),
                 "fertility_tokens_per_word": fertility,
                 "mean_sample_fertility": mean(per_sample_fertility[lang])
                 if per_sample_fertility[lang]
@@ -193,10 +195,11 @@ def aggregate(rows: List[Dict[str, str]], counter) -> List[Dict[str, float]]:
 
 
 def add_english_overhead(rows: List[Dict[str, float]], english_lang_id: str) -> None:
+    """Segmentation-free overhead: tokens per parallel sentence relative to English."""
     base = None
     for row in rows:
         if row["lang"] == english_lang_id:
-            base = row["fertility_tokens_per_word"]
+            base = row["avg_tokens_per_sentence"]
             break
     if base is None or base == 0:
         for row in rows:
@@ -204,7 +207,7 @@ def add_english_overhead(rows: List[Dict[str, float]], english_lang_id: str) -> 
         return
 
     for row in rows:
-        row["overhead_vs_english"] = row["fertility_tokens_per_word"] / base
+        row["overhead_vs_english"] = row["avg_tokens_per_sentence"] / base
 
 
 def write_csv(path: Path, rows: List[Dict[str, float]]) -> None:
@@ -215,6 +218,7 @@ def write_csv(path: Path, rows: List[Dict[str, float]]) -> None:
         "tokens",
         "words",
         "chars",
+        "avg_tokens_per_sentence",
         "fertility_tokens_per_word",
         "mean_sample_fertility",
         "chars_per_token",

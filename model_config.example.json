@@ -7,16 +7,13 @@
   },
   "models": {
     "judge_model": {
-      "deployment": "gpt-4o-mini"
+      "deployment": "gpt-4.1-mini"
     },
     "en_model": {
       "deployment": "gpt-4o-mini"
     },
     "zh_model": {
-      "deployment": "DeepSeek-V3.2"
-    },
-    "ar_model": {
-      "deployment": "ALLaM-2-7b-instruct"
+      "deployment": "DeepSeek-V3-0324"
     }
   }
 }

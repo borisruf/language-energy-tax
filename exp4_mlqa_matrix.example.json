@@ -1,0 +1,69 @@
+{
+  "datasets": {
+    "en": "data/MLQA/dev-context-en-question-en.json",
+    "zh": "data/MLQA/dev-context-zh-question-zh.json",
+    "ar": "data/MLQA/dev-context-ar-question-ar.json"
+  },
+  "models": [
+    {
+      "key": "llama",
+      "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "native_prompt_lang": "en",
+      "compare_langs": [
+        "zh"
+      ]
+    },
+    {
+      "key": "qwen",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "native_prompt_lang": "zh",
+      "compare_langs": [
+        "ar"
+      ]
+    },
+    {
+      "key": "allam",
+      "model_id": "humain-ai/ALLaM-7B-Instruct-preview",
+      "native_prompt_lang": "ar",
+      "compare_langs": [
+        "zh"
+      ]
+    },
+    {
+      "key": "swallow",
+      "model_id": "tokyotech-llm/Llama-3.1-Swallow-8B-Instruct-v0.3",
+      "native_prompt_lang": "ja",
+      "compare_langs": [
+        "ar"
+      ],
+      "anchor_lang": "en"
+    },
+    {
+      "key": "exaone",
+      "model_id": "LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct",
+      "native_prompt_lang": "ko",
+      "compare_langs": [
+        "ar"
+      ],
+      "anchor_lang": "en"
+    },
+    {
+      "key": "typhoon",
+      "model_id": "typhoon-ai/llama-3-typhoon-v1.5-8b-instruct",
+      "native_prompt_lang": "th",
+      "compare_langs": [
+        "ar"
+      ],
+      "anchor_lang": "en"
+    },
+    {
+      "key": "yandex",
+      "model_id": "yandex/YandexGPT-5-Lite-8B-instruct",
+      "native_prompt_lang": "ru",
+      "compare_langs": [
+        "zh"
+      ],
+      "anchor_lang": "en"
+    }
+  ]
+}

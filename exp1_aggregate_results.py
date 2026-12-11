@@ -82,42 +82,33 @@ def aggregate(results_root: Path) -> None:
 
     sorted_langs = sorted(langs)
 
-    # Overhead comparison (wide).
+    # Overhead comparison (wide), Table 1: mean tokens per parallel sentence divided
+    # by the same tokenizer's English mean. This needs no word segmentation. The
+    # whitespace-based fertility columns are kept for reference only; they are not
+    # comparable across scripts and the paper does not use them.
+    def overhead(tok: str, lang: str):
+        ctx = context_by_tok[tok].get(lang)
+        eng = context_by_tok[tok].get(ENGLISH_LANG)
+        if not ctx or not eng or float(eng["avg_tokens_per_doc"]) == 0:
+            return None
+        return float(ctx["avg_tokens_per_doc"]) / float(eng["avg_tokens_per_doc"])
+
     overhead_fields = ["lang"]
     for tok in tokenizers:
         overhead_fields.append(f"overhead_{tok}")
     for tok in tokenizers:
-        overhead_fields.append(f"fertility_{tok}")
-    for tok in tokenizers:
-        if tok != "cl100k":
-            overhead_fields.append(f"{tok}_vs_cl100k_reduction_pct")
+        overhead_fields.append(f"whitespace_fertility_{tok}")
 
     overhead_rows: List[Dict[str, object]] = []
     for lang in sorted_langs:
         row: Dict[str, object] = {"lang": lang}
-        cl100k_val = None
-        if "cl100k" in fertility_by_tok and lang in fertility_by_tok["cl100k"]:
-            cl100k_val = float(fertility_by_tok["cl100k"][lang]["overhead_vs_english"])
-
         for tok in tokenizers:
+            value = overhead(tok, lang)
+            row[f"overhead_{tok}"] = value if value is not None else ""
             fert_row = fertility_by_tok[tok].get(lang)
-            if fert_row:
-                row[f"overhead_{tok}"] = float(fert_row["overhead_vs_english"])
-                row[f"fertility_{tok}"] = float(fert_row["fertility_tokens_per_word"])
-            else:
-                row[f"overhead_{tok}"] = ""
-                row[f"fertility_{tok}"] = ""
-
-        for tok in tokenizers:
-            if tok == "cl100k":
-                continue
-            tok_key = f"overhead_{tok}"
-            tok_val = row.get(tok_key)
-            if isinstance(tok_val, float) and cl100k_val and cl100k_val > 0:
-                row[f"{tok}_vs_cl100k_reduction_pct"] = round((1 - tok_val / cl100k_val) * 100, 2)
-            else:
-                row[f"{tok}_vs_cl100k_reduction_pct"] = ""
-
+            row[f"whitespace_fertility_{tok}"] = (
+                float(fert_row["fertility_tokens_per_word"]) if fert_row else ""
+            )
         overhead_rows.append(row)
 
     write_csv(results_root / "tokenizer_overhead_comparison.csv", overhead_fields, overhead_rows)
@@ -165,11 +156,10 @@ def aggregate(results_root: Path) -> None:
     summary_rows: List[Dict[str, object]] = []
 
     for tok in tokenizers:
-        rows = fertility_by_tok[tok]
         vals = [
-            (lang, float(r["overhead_vs_english"]))
-            for lang, r in rows.items()
-            if lang != ENGLISH_LANG
+            (lang, overhead(tok, lang))
+            for lang in sorted_langs
+            if lang != ENGLISH_LANG and overhead(tok, lang) is not None
         ]
         if not vals:
             continue

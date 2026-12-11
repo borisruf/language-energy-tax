@@ -488,7 +488,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--mlqa-zh", type=Path, required=True)
     p.add_argument("--model-config", type=Path, required=True)
     p.add_argument("--output-dir", type=Path, default=Path("results/mlqa_benchmark"))
-    p.add_argument("--limit", type=int, default=200)
+    p.add_argument("--limit", type=int, default=500)
     p.add_argument("--max-tokens", type=int, default=48)
     p.add_argument("--temperature", type=float, default=0.0)
     p.add_argument("--timeout-s", type=int, default=60)

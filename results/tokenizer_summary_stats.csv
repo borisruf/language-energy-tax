@@ -1,7 +1,7 @@
 tokenizer,mean_overhead_non_english,median_overhead_non_english,max_overhead_lang,max_overhead
-o200k,7.2968,1.7813,jpn_Jpan,32.7493
-cl100k,11.2891,3.3646,jpn_Jpan,44.6676
-qwen25,6.9749,2.3273,jpn_Jpan,27.7216
-llama,7.4673,2.1168,jpn_Jpan,29.9083
-bloom,8.174,2.593,jpn_Jpan,35.2135
-deepseek,11.5467,4.2563,jpn_Jpan,49.1989
+o200k,1.4635,1.419,tha_Thai,1.938
+cl100k,2.4474,2.0288,hin_Deva,4.7931
+qwen25,1.8303,1.6109,hin_Deva,4.4449
+llama,1.6777,1.5703,hin_Deva,2.5354
+bloom,1.851,1.6786,tha_Thai,4.5808
+deepseek,2.955,2.1131,tha_Thai,8.1393

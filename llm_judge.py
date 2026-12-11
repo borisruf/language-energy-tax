@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """LLM-as-judge evaluator for Belebele and MLQA detail CSVs.
 
-Binary semantic-equivalence judge (0/1) using GPT-4o.  Results are cached by a
-hash of (qa_id, prediction, gold_answer) so repeated runs skip already-judged
+Binary semantic-equivalence judge (0/1) using an Azure OpenAI deployment
+(gpt-4.1-mini in the paper; gpt-4.1 for the second-judge audit). Results are
+cached by a hash of (qa_id, prediction, gold_answer) so repeated runs skip already-judged
 rows.
 
 Usage examples
 --------------
 Standard OpenAI:
-  python experiments/llm_judge.py \
+  python llm_judge.py \
     --detail-csv results/exp4_local_all_new/.../exp4_local_belebele_detail.csv \
     --benchmark belebele \
     --belebele-dir data/Belebele \
@@ -16,13 +17,13 @@ Standard OpenAI:
     --openai-api-key "$OPENAI_API_KEY"
 
 Azure OpenAI (via model_config.json):
-  python experiments/llm_judge.py \
+  python llm_judge.py \
     --detail-csv results/exp4_local_all_new/.../exp4_local_detail.csv \
     --benchmark mlqa \
     --mlqa-dir data/MLQA \
     --output-dir results/judge/mlqa_run1 \
-    --model-config experiments/model_config.json \
-    --openai-model gpt-4o
+    --model-config model_config.json \
+    --judge-deployment gpt-4.1-mini
 """
 
 from __future__ import annotations
